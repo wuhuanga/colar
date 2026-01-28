@@ -1,0 +1,126 @@
+{
+  "model_id": "Llama-3.2-1B-Instruct",
+  "config": {
+    "question_len": 64,
+    "steps_len": 128,
+    "answer_len": 16
+  },
+  "theoretical": {
+    "CoT": {
+      "total_flops": 519741374464,
+      "n_reasoning_tokens": 128,
+      "n_total_tokens": 208,
+      "breakdown": {
+        "transformer_forward": 519741374464,
+        "extra_modules": 0
+      }
+    },
+    "Coconut": {
+      "total_flops": 213284421632,
+      "n_latent_steps": 6,
+      "breakdown": {
+        "question_forward": 158712463360,
+        "latent_forwards": 14881259520,
+        "answer_forward": 39690698752,
+        "extra_modules": 0
+      }
+    },
+    "Distill": {
+      "total_flops_inference": 213385084928,
+      "total_flops_train": 573206036480,
+      "n_latent_steps": 6,
+      "breakdown": {
+        "question_forward": 158712463360,
+        "latent_forwards": 14881259520,
+        "mlp_projector": 100663296,
+        "answer_forward": 39690698752,
+        "teacher_forward (train only)": 359820951552
+      }
+    },
+    "CoLaR (r=1)": {
+      "total_flops_train": 524037914624,
+      "total_flops_inference": 521447407616,
+      "compression_factor": 1,
+      "n_compressed_steps": 128,
+      "breakdown_train": {
+        "transformer_forward": 519741374464,
+        "latent_policy": 4296015872,
+        "compression": 524288
+      },
+      "breakdown_inference": {
+        "question_forward": 158712463360,
+        "latent_forwards": 318490279936,
+        "latent_policy": 4296015872,
+        "answer_forward": 39948648448
+      }
+    },
+    "CoLaR (r=2)": {
+      "total_flops_train": 360761524224,
+      "total_flops_inference": 359651606528,
+      "compression_factor": 2,
+      "n_compressed_steps": 64,
+      "breakdown_train": {
+        "transformer_forward": 358612992000,
+        "latent_policy": 2148007936,
+        "compression": 524288
+      },
+      "breakdown_inference": {
+        "question_forward": 158712463360,
+        "latent_forwards": 158976704512,
+        "latent_policy": 2148007936,
+        "answer_forward": 39814430720
+      }
+    },
+    "CoLaR (r=3)": {
+      "total_flops_train": 304883253248,
+      "total_flops_inference": 304158294016,
+      "compression_factor": 3,
+      "n_compressed_steps": 42,
+      "breakdown_train": {
+        "transformer_forward": 303473098752,
+        "latent_policy": 1409630208,
+        "compression": 524288
+      },
+      "breakdown_inference": {
+        "question_forward": 158712463360,
+        "latent_forwards": 104267907072,
+        "latent_policy": 1409630208,
+        "answer_forward": 39768293376
+      }
+    },
+    "CoLaR (r=4)": {
+      "total_flops_train": 279525982208,
+      "total_flops_inference": 278955032576,
+      "compression_factor": 4,
+      "n_compressed_steps": 32,
+      "breakdown_train": {
+        "transformer_forward": 278451453952,
+        "latent_policy": 1074003968,
+        "compression": 524288
+      },
+      "breakdown_inference": {
+        "question_forward": 158712463360,
+        "latent_forwards": 79421243392,
+        "latent_policy": 1074003968,
+        "answer_forward": 39747321856
+      }
+    },
+    "CoLaR (r=5)": {
+      "total_flops_train": 261791490048,
+      "total_flops_inference": 261320548352,
+      "compression_factor": 5,
+      "n_compressed_steps": 25,
+      "breakdown_train": {
+        "transformer_forward": 260951900160,
+        "latent_policy": 839065600,
+        "compression": 524288
+      },
+      "breakdown_inference": {
+        "question_forward": 158712463360,
+        "latent_forwards": 62036377600,
+        "latent_policy": 839065600,
+        "answer_forward": 39732641792
+      }
+    }
+  }
+}
